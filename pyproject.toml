@@ -49,6 +49,7 @@ select = ["E", "F", "I", "UP"]
 
 [tool.ruff.lint.per-file-ignores]
 "src/trialstress/report.py" = ["E501"]
+"scripts/third_party_notices.py" = ["E501"]
 
 [tool.coverage.run]
 source = ["trialstress"]
