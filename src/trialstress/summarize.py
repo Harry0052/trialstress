@@ -33,6 +33,9 @@ class MonteCarloSummary:
     mean_analyzable_n: float
     mean_analyzable_control: float
     mean_analyzable_treatment: float
+    mean_estimated_difference: float | None = None
+    mean_cohens_d: float | None = None
+    ci_coverage: float | None = None
 
     @property
     def invalid_analysis_frequency(self) -> float:
@@ -115,6 +118,9 @@ def summarize_decisions(
             bounds[1],
             _INTERVAL_NOTE,
         )
+    estimates = [d.estimate for d in decisions if d.estimate is not None]
+    effect_sizes = [d.cohens_d for d in decisions if d.cohens_d is not None]
+    covered = [d.covers_truth for d in decisions if d.covers_truth is not None]
     return MonteCarloSummary(
         replications=replications,
         valid_analyses=valid,
@@ -128,4 +134,7 @@ def summarize_decisions(
         mean_analyzable_n=(sum(analyzable_control) + sum(analyzable_treatment)) / replications,
         mean_analyzable_control=sum(analyzable_control) / replications,
         mean_analyzable_treatment=sum(analyzable_treatment) / replications,
+        mean_estimated_difference=sum(estimates) / len(estimates) if estimates else None,
+        mean_cohens_d=sum(effect_sizes) / len(effect_sizes) if effect_sizes else None,
+        ci_coverage=sum(covered) / len(covered) if covered else None,
     )

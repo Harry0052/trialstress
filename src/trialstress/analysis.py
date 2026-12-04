@@ -1,4 +1,7 @@
-"""Complete-case two-sided pooled t-test, with explicit invalid states."""
+"""Complete-case two-sided pooled t-test, with explicit invalid states.
+
+A valid analysis also reports the estimated mean difference, its (1 - alpha)
+confidence interval, and Cohen's d, so effect sizes accompany every decision."""
 
 from dataclasses import dataclass
 
@@ -18,6 +21,11 @@ class AnalysisDecision:
     p_value: float | None
     n_control: int
     n_treatment: int
+    estimate: float | None = None
+    ci_low: float | None = None
+    ci_high: float | None = None
+    cohens_d: float | None = None
+    covers_truth: bool | None = None
 
 
 def analyze_complete_case(
@@ -26,6 +34,7 @@ def analyze_complete_case(
     *,
     alpha: float,
     min_analyzable_per_arm: int,
+    true_difference: float | None = None,
 ) -> AnalysisDecision:
     """Reject only when both arms are large enough and the pooled variance is positive.
 
@@ -46,10 +55,15 @@ def analyze_complete_case(
     pooled = ((n_control - 1) * variance_control + (n_treatment - 1) * variance_treatment) / degrees
     if not np.isfinite(pooled) or pooled <= 0:
         return AnalysisDecision(False, False, REASON_VARIANCE, None, n_control, n_treatment)
-    result = stats.ttest_ind(treatment, control, equal_var=True, alternative="two-sided")
-    p_value = float(result.pvalue)
+    estimate = float(np.mean(treatment) - np.mean(control))
+    standard_error = float(np.sqrt(pooled * (1.0 / n_control + 1.0 / n_treatment)))
+    # Same statistic as scipy.stats.ttest_ind(equal_var=True), without its per-call overhead.
+    p_value = float(2.0 * stats.t.sf(abs(estimate / standard_error), degrees))
     if not np.isfinite(p_value):
         return AnalysisDecision(False, False, REASON_NONFINITE, None, n_control, n_treatment)
+    margin = float(stats.t.ppf(1.0 - alpha / 2.0, degrees)) * standard_error
+    ci_low, ci_high = estimate - margin, estimate + margin
+    covers = None if true_difference is None else bool(ci_low <= true_difference <= ci_high)
     return AnalysisDecision(
         True,
         bool(p_value <= alpha),
@@ -57,4 +71,9 @@ def analyze_complete_case(
         p_value,
         n_control,
         n_treatment,
+        estimate=estimate,
+        ci_low=ci_low,
+        ci_high=ci_high,
+        cohens_d=estimate / float(np.sqrt(pooled)),
+        covers_truth=covers,
     )

@@ -4,6 +4,7 @@ from dataclasses import dataclass
 
 from trialstress.analysis import AnalysisDecision, analyze_complete_case
 from trialstress.calendar import CalendarCounts, calendar_counts
+from trialstress.diagnostics import convergence_diagnostics
 from trialstress.power import exact_two_sample_t_power
 from trialstress.sampler import TrialDraw, draw_trial
 from trialstress.schema import Scenario, parameter_hash
@@ -16,6 +17,7 @@ class ScenarioResult:
     parameter_hash: str
     calendar: CalendarCounts
     summary: MonteCarloSummary
+    convergence: dict[str, object]
     exact_fixed_n_power: float | None
 
 
@@ -42,6 +44,7 @@ def run_scenario(scenario: Scenario) -> ScenarioResult:
     )
     return ScenarioResult(
         scenario=scenario,
+        convergence=convergence_diagnostics([d.valid and d.rejected for d in decisions]),
         parameter_hash=parameter_hash(scenario),
         calendar=counts,
         summary=summary,
@@ -55,6 +58,7 @@ def _decide(scenario: Scenario, draw: TrialDraw) -> AnalysisDecision:
         draw.treatment_scores,
         alpha=scenario.design.alpha,
         min_analyzable_per_arm=scenario.design.min_analyzable_per_arm,
+        true_difference=scenario.assumptions.mean_difference,
     )
 
 

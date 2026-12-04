@@ -9,3 +9,13 @@ build/
 demo-out/
 trialstress-out/
 .mypy_cache/
+data/raw/
+.cache/
+node_modules/
+demo/dist/
+demo/public/pyodide/
+demo/public/data/
+demo-out/
+coverage.json
+.coverage
+htmlcov/

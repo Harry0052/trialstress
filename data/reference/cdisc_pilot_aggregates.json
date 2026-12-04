@@ -1,0 +1,549 @@
+{
+  "accrual": {
+    "best_constant_rate_per_week": 3,
+    "max_cumulative_gap_at_best_rate": 0.09842519685039375,
+    "mean_per_week": 2.247787610619469,
+    "randomized": 254,
+    "weekly_randomizations": [
+      1,
+      2,
+      1,
+      2,
+      0,
+      0,
+      0,
+      2,
+      3,
+      2,
+      4,
+      2,
+      2,
+      2,
+      0,
+      4,
+      2,
+      2,
+      3,
+      1,
+      3,
+      3,
+      3,
+      3,
+      5,
+      4,
+      1,
+      2,
+      6,
+      3,
+      5,
+      7,
+      2,
+      6,
+      2,
+      3,
+      4,
+      1,
+      5,
+      2,
+      1,
+      4,
+      2,
+      3,
+      5,
+      1,
+      3,
+      2,
+      3,
+      2,
+      0,
+      5,
+      2,
+      2,
+      2,
+      2,
+      5,
+      2,
+      3,
+      4,
+      1,
+      2,
+      7,
+      4,
+      3,
+      5,
+      2,
+      5,
+      3,
+      1,
+      2,
+      1,
+      2,
+      3,
+      2,
+      6,
+      4,
+      4,
+      3,
+      5,
+      3,
+      2,
+      3,
+      3,
+      1,
+      1,
+      0,
+      3,
+      3,
+      2,
+      1,
+      1,
+      2,
+      1,
+      0,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    "weeks_spanned": 113
+  },
+  "arms": {
+    "Placebo": {
+      "completed": 58,
+      "discontinued": 28,
+      "dropout_ci95": [
+        0.2284069483396745,
+        0.43516184235311683
+      ],
+      "dropout_fraction": 0.32558139534883723,
+      "randomized": 86
+    },
+    "Xanomeline High Dose": {
+      "completed": 27,
+      "discontinued": 57,
+      "dropout_ci95": [
+        0.5677575201996715,
+        0.7763737796048663
+      ],
+      "dropout_fraction": 0.6785714285714286,
+      "randomized": 84
+    },
+    "Xanomeline Low Dose": {
+      "completed": 25,
+      "discontinued": 59,
+      "dropout_ci95": [
+        0.5927236460873015,
+        0.7972708182071113
+      ],
+      "dropout_fraction": 0.7023809523809523,
+      "randomized": 84
+    }
+  },
+  "endpoint": {
+    "arms": {
+      "Placebo": {
+        "ks_normal_fit_p_value": 0.7208197950512372,
+        "ks_statistic": 0.06799263923766174,
+        "mean": -2.1206896551724137,
+        "n": 58,
+        "sd": 14.732798576712993,
+        "shapiro_p_value": 0.04878470008893645
+      },
+      "Xanomeline High Dose": {
+        "ks_normal_fit_p_value": 0.9570107473131717,
+        "ks_statistic": 0.07246897148770692,
+        "mean": -5.6,
+        "n": 30,
+        "sd": 17.179779614017374,
+        "shapiro_p_value": 0.5504529390032279
+      },
+      "Xanomeline Low Dose": {
+        "ks_normal_fit_p_value": 0.16020994751312173,
+        "ks_statistic": 0.14507392810433128,
+        "mean": -0.25925925925925924,
+        "n": 27,
+        "sd": 17.190320605128996,
+        "shapiro_p_value": 0.03485177380499396
+      }
+    },
+    "name": "supine systolic blood pressure, change from baseline to Week 24",
+    "pooled_sd": 15.98395969334765,
+    "position": "SUPINE",
+    "test_code": "SYSBP",
+    "unit": "mmHg",
+    "visit": "WEEK 24"
+  },
+  "held_out_dropout": [
+    {
+      "arm": "Placebo",
+      "binomial_p_value": 0.09960865527820807,
+      "expected_discontinued": 10.291666666666666,
+      "fit_sites": "even",
+      "fitted_dropout": 0.2708333333333333,
+      "held_out_discontinued": 15,
+      "held_out_randomized": 38
+    },
+    {
+      "arm": "Xanomeline High Dose",
+      "binomial_p_value": 1.0,
+      "expected_discontinued": 23.57142857142857,
+      "fit_sites": "even",
+      "fitted_dropout": 0.673469387755102,
+      "held_out_discontinued": 24,
+      "held_out_randomized": 35
+    },
+    {
+      "arm": "Xanomeline Low Dose",
+      "binomial_p_value": 0.7225014325912906,
+      "expected_discontinued": 24.75,
+      "fit_sites": "even",
+      "fitted_dropout": 0.6875,
+      "held_out_discontinued": 26,
+      "held_out_randomized": 36
+    },
+    {
+      "arm": "Placebo",
+      "binomial_p_value": 0.10326511503467029,
+      "expected_discontinued": 18.94736842105263,
+      "fit_sites": "odd",
+      "fitted_dropout": 0.39473684210526316,
+      "held_out_discontinued": 13,
+      "held_out_randomized": 48
+    },
+    {
+      "arm": "Xanomeline High Dose",
+      "binomial_p_value": 0.8780507944466673,
+      "expected_discontinued": 33.6,
+      "fit_sites": "odd",
+      "fitted_dropout": 0.6857142857142857,
+      "held_out_discontinued": 33,
+      "held_out_randomized": 49
+    },
+    {
+      "arm": "Xanomeline Low Dose",
+      "binomial_p_value": 0.6289734762872827,
+      "expected_discontinued": 34.666666666666664,
+      "fit_sites": "odd",
+      "fitted_dropout": 0.7222222222222222,
+      "held_out_discontinued": 33,
+      "held_out_randomized": 48
+    }
+  ],
+  "sites": [
+    {
+      "arm": "Placebo",
+      "discontinued": 4,
+      "randomized": 14,
+      "site": "701"
+    },
+    {
+      "arm": "Xanomeline High Dose",
+      "discontinued": 7,
+      "randomized": 14,
+      "site": "701"
+    },
+    {
+      "arm": "Xanomeline Low Dose",
+      "discontinued": 8,
+      "randomized": 13,
+      "site": "701"
+    },
+    {
+      "arm": "Xanomeline Low Dose",
+      "discontinued": 1,
+      "randomized": 1,
+      "site": "702"
+    },
+    {
+      "arm": "Placebo",
+      "discontinued": 2,
+      "randomized": 6,
+      "site": "703"
+    },
+    {
+      "arm": "Xanomeline High Dose",
+      "discontinued": 5,
+      "randomized": 6,
+      "site": "703"
+    },
+    {
+      "arm": "Xanomeline Low Dose",
+      "discontinued": 5,
+      "randomized": 6,
+      "site": "703"
+    },
+    {
+      "arm": "Placebo",
+      "discontinued": 5,
+      "randomized": 9,
+      "site": "704"
+    },
+    {
+      "arm": "Xanomeline High Dose",
+      "discontinued": 8,
+      "randomized": 8,
+      "site": "704"
+    },
+    {
+      "arm": "Xanomeline Low Dose",
+      "discontinued": 6,
+      "randomized": 8,
+      "site": "704"
+    },
+    {
+      "arm": "Placebo",
+      "discontinued": 3,
+      "randomized": 5,
+      "site": "705"
+    },
+    {
+      "arm": "Xanomeline High Dose",
+      "discontinued": 5,
+      "randomized": 6,
+      "site": "705"
+    },
+    {
+      "arm": "Xanomeline Low Dose",
+      "discontinued": 3,
+      "randomized": 5,
+      "site": "705"
+    },
+    {
+      "arm": "Placebo",
+      "discontinued": 0,
+      "randomized": 1,
+      "site": "706"
+    },
+    {
+      "arm": "Xanomeline High Dose",
+      "discontinued": 1,
+      "randomized": 1,
+      "site": "706"
+    },
+    {
+      "arm": "Xanomeline Low Dose",
+      "discontinued": 1,
+      "randomized": 1,
+      "site": "706"
+    },
+    {
+      "arm": "Placebo",
+      "discontinued": 0,
+      "randomized": 1,
+      "site": "707"
+    },
+    {
+      "arm": "Xanomeline Low Dose",
+      "discontinued": 1,
+      "randomized": 1,
+      "site": "707"
+    },
+    {
+      "arm": "Placebo",
+      "discontinued": 2,
+      "randomized": 9,
+      "site": "708"
+    },
+    {
+      "arm": "Xanomeline High Dose",
+      "discontinued": 6,
+      "randomized": 8,
+      "site": "708"
+    },
+    {
+      "arm": "Xanomeline Low Dose",
+      "discontinued": 6,
+      "randomized": 8,
+      "site": "708"
+    },
+    {
+      "arm": "Placebo",
+      "discontinued": 2,
+      "randomized": 7,
+      "site": "709"
+    },
+    {
+      "arm": "Xanomeline High Dose",
+      "discontinued": 4,
+      "randomized": 7,
+      "site": "709"
+    },
+    {
+      "arm": "Xanomeline Low Dose",
+      "discontinued": 5,
+      "randomized": 7,
+      "site": "709"
+    },
+    {
+      "arm": "Placebo",
+      "discontinued": 5,
+      "randomized": 11,
+      "site": "710"
+    },
+    {
+      "arm": "Xanomeline High Dose",
+      "discontinued": 5,
+      "randomized": 10,
+      "site": "710"
+    },
+    {
+      "arm": "Xanomeline Low Dose",
+      "discontinued": 9,
+      "randomized": 10,
+      "site": "710"
+    },
+    {
+      "arm": "Placebo",
+      "discontinued": 0,
+      "randomized": 1,
+      "site": "711"
+    },
+    {
+      "arm": "Xanomeline High Dose",
+      "discontinued": 2,
+      "randomized": 2,
+      "site": "711"
+    },
+    {
+      "arm": "Xanomeline Low Dose",
+      "discontinued": 1,
+      "randomized": 1,
+      "site": "711"
+    },
+    {
+      "arm": "Placebo",
+      "discontinued": 0,
+      "randomized": 3,
+      "site": "713"
+    },
+    {
+      "arm": "Xanomeline High Dose",
+      "discontinued": 1,
+      "randomized": 3,
+      "site": "713"
+    },
+    {
+      "arm": "Xanomeline Low Dose",
+      "discontinued": 1,
+      "randomized": 3,
+      "site": "713"
+    },
+    {
+      "arm": "Placebo",
+      "discontinued": 0,
+      "randomized": 2,
+      "site": "714"
+    },
+    {
+      "arm": "Xanomeline High Dose",
+      "discontinued": 1,
+      "randomized": 2,
+      "site": "714"
+    },
+    {
+      "arm": "Xanomeline Low Dose",
+      "discontinued": 1,
+      "randomized": 2,
+      "site": "714"
+    },
+    {
+      "arm": "Placebo",
+      "discontinued": 1,
+      "randomized": 3,
+      "site": "715"
+    },
+    {
+      "arm": "Xanomeline High Dose",
+      "discontinued": 2,
+      "randomized": 2,
+      "site": "715"
+    },
+    {
+      "arm": "Xanomeline Low Dose",
+      "discontinued": 2,
+      "randomized": 3,
+      "site": "715"
+    },
+    {
+      "arm": "Placebo",
+      "discontinued": 1,
+      "randomized": 8,
+      "site": "716"
+    },
+    {
+      "arm": "Xanomeline High Dose",
+      "discontinued": 5,
+      "randomized": 8,
+      "site": "716"
+    },
+    {
+      "arm": "Xanomeline Low Dose",
+      "discontinued": 5,
+      "randomized": 8,
+      "site": "716"
+    },
+    {
+      "arm": "Placebo",
+      "discontinued": 2,
+      "randomized": 2,
+      "site": "717"
+    },
+    {
+      "arm": "Xanomeline High Dose",
+      "discontinued": 1,
+      "randomized": 3,
+      "site": "717"
+    },
+    {
+      "arm": "Xanomeline Low Dose",
+      "discontinued": 0,
+      "randomized": 2,
+      "site": "717"
+    },
+    {
+      "arm": "Placebo",
+      "discontinued": 1,
+      "randomized": 4,
+      "site": "718"
+    },
+    {
+      "arm": "Xanomeline High Dose",
+      "discontinued": 4,
+      "randomized": 4,
+      "site": "718"
+    },
+    {
+      "arm": "Xanomeline Low Dose",
+      "discontinued": 4,
+      "randomized": 5,
+      "site": "718"
+    }
+  ],
+  "source": {
+    "license": "Apache-2.0 (pharmaverse packages); CDISC pilot study test data",
+    "note": "Aggregates only. Dropout means any end-of-study status other than COMPLETED.",
+    "sha256": {
+      "adsl.csv": "91e2e40b0f4322770de0ee62a68e8284d41840269724bc1db50aa6e9091b5f6c",
+      "vs.csv": "ae84db8e7db7d00c63abaabacb1b1becef1b38245c0e9ebab73ab0269b318bf8"
+    },
+    "study": "CDISCPILOT01",
+    "tables": [
+      "pharmaverseadam adsl",
+      "pharmaversesdtm vs"
+    ]
+  }
+}
