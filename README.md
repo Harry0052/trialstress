@@ -1,10 +1,42 @@
 # TrialStress
 
+[![Live demo](https://img.shields.io/badge/live%20demo-open-1f5fd1)](https://harry0052.github.io/trialstress/)
+[![CI](https://github.com/Harry0052/trialstress/actions/workflows/ci.yml/badge.svg)](https://github.com/Harry0052/trialstress/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[![Release](https://img.shields.io/github/v/release/Harry0052/trialstress)](https://github.com/Harry0052/trialstress/releases)
+[![Coverage](https://img.shields.io/endpoint?url=https://harry0052.github.io/trialstress/badges/coverage.json)](https://github.com/Harry0052/trialstress/actions/workflows/deploy-demo.yml)
+
+**Live demo: https://harry0052.github.io/trialstress/** (the real Python engine runs in your browser; first load downloads about 32 MB)
+
+![TrialStress live demo](docs/assets/demo.png)
+
 TrialStress compares design assumptions for a hypothetical two-arm study with a continuous endpoint. It is a local Python tool for biostatisticians who want to see how a fixed readout behaves when weekly accrual, independent dropout, or the assumed mean difference changes.
 
 The scores are synthetic. A rejection frequency here is an operating characteristic of those assumptions. It is not an estimate of a treatment effect, and it is not a safety or efficacy conclusion. A statistician should review any use beyond this hypothetical check.
 
-The supported platform is Python 3.12 on a typical desktop or CI runner. The checked commands were run on Linux. There is no GPU, model, or real-data demo.
+The supported platform is Python 3.12 on a typical desktop or CI runner. Real data (a public clinical trial's dropout, accrual and spread) is used only to set realistic assumptions and to test the simulator; see `docs/data-sources.md` and `docs/validation.md`. **Research software, not medical advice.**
+
+## Features
+
+- Fixed 1:1 two-arm trial, continuous endpoint, fixed readout week; vary accrual, dropout by arm, assumed difference, SD and size.
+- Rejection frequency with Clopper-Pearson Monte Carlo intervals, enrollment and analyzable counts, invalid-analysis frequency, change from a baseline.
+- Effect size, interval coverage, convergence diagnostics, exact noncentral-t check, accrual backtest on a real enrollment series.
+- Seeded, hashed scenarios; CLI, text/JSON/HTML reports; in-browser live demo.
+
+```mermaid
+flowchart LR
+  J[Scenario JSON] --> S[schema] --> M[sampler] --> A[analysis] --> Z[summarize] --> R[reports and CLI]
+  Z --> W[web.run_request] --> P[Pyodide demo]
+  D[(real trial aggregates)] --> V[validation]
+  D --> P
+```
+
+## Quickstart
+
+```bash
+make install && DEMO_PORT=4208 make demo   # fetches real data, builds, serves the live demo locally
+```
+
 
 ## Install
 
@@ -16,7 +48,7 @@ python3 -m venv .venv
 python -m pip install -e ".[dev]"
 ```
 
-Runtime pins are NumPy 2.2.6 and SciPy 1.15.3 (`requirements.txt`). Development pins are pytest 8.3.5, ruff 0.11.12, and build 1.2.2. The install does not download a dataset.
+Runtime pins are NumPy 2.2.6 and SciPy 1.15.3 (`requirements.txt`). Development pins are in `requirements-dev.txt`. The install does not download a dataset; `python scripts/fetch_data.py` does, with SHA-256 checks.
 
 To install only the tool, use `python -m pip install .` from the checkout, or install the wheel produced by `python -m build`.
 
@@ -78,6 +110,24 @@ Every scenario in `src/trialstress/examples/` was written for this repository. T
 Participant `i` arrives in week `floor(i / accrual_per_week)`. The balanced 1:1 labels are a seeded permutation of the full plan. A cutoff-eligible participant is kept when an independent uniform draw is at least that arm's dropout probability. The analysis is a two-sided pooled two-sample t-test, and it runs only when each arm has the minimum analyzable count and the pooled variance is positive. Invalid analyses remain in the unconditional denominator as non-rejections.
 
 The job budget is 2000 planned participants, 20000 replications, 8 scenarios in one comparison, and a 1 MiB input file.
+
+## Tests
+
+`make test` runs pytest with coverage; `make e2e` drives the built demo in Chromium (Playwright). Set `BASE_URL` to run the same e2e against the deployed site. The ingestion re-derivation test needs `python scripts/fetch_data.py` first and is skipped otherwise.
+
+## Tech stack
+
+Python 3.12, NumPy, SciPy, pytest, ruff; demo in TypeScript with Vite and Pyodide; CI on GitHub Actions; hosting on GitHub Pages.
+
+## Roadmap
+
+- Unequal allocation and non-normal endpoints, with new validation.
+- A non-constant accrual calendar fitted from real accrual curves.
+- Property-based tests (Hypothesis).
+
+## Contributing
+
+See `CONTRIBUTING.md`; contributions must keep to the hypothetical, non-clinical scope.
 
 ## License and third-party software
 

@@ -1,5 +1,22 @@
 # Validation
 
+Two layers: the original acceptance checks on authored fixtures (below), and checks against a real trial added in 0.2.0 (next section).
+
+## Checks against real data (0.2.0)
+
+Source and checksums: `docs/data-sources.md`. Results are in `data/reference/cdisc_pilot_aggregates.json` and asserted in `tests/test_realdata_and_diagnostics.py`.
+
+| Check | Method | Result |
+| --- | --- | --- |
+| Independent-dropout model, held out | Fit each arm's dropout on alternate sites, predict the other sites, exact binomial test; both directions, 3 arms | 6 of 6 p-values above the preregistered 0.05 (smallest 0.100, Placebo) |
+| Endpoint normality (supine SBP change, Week 24) | KS statistic with a parametric-bootstrap normal fit (4000 draws, seed 20261204); Shapiro-Wilk | KS fit p = 0.72, 0.96, 0.16 by arm. Shapiro p = 0.049 (Placebo), 0.55, 0.035 (low dose): mild non-normality in two arms, so the normal-score assumption is an approximation |
+| Constant weekly accrual | Largest gap between the real cumulative randomization curve and the best constant-rate calendar | 9.8% of total at 3 per week. Real accrual is not constant; this is a stated limit of the engine calendar |
+| Accrual forecast backtest | Walk-forward trailing-8-week forecast, 8-week horizon, 98 origins, no look-ahead (tested) | MAPE 5.5% of cumulative enrollment; 95% VaR of optimistic error 7.5%; expected shortfall 8.9% |
+| Interval coverage | 95% CI contains the assumed difference, 2000 replications, full data | 95.2% (test tolerance 0.02) |
+| Monte Carlo convergence | Batch-means SE over binomial SE | ratio 0.95 for the baseline at 2000 replications |
+
+The simulator's rejection frequencies are validated against the closed-form noncentral-t power (below), not against real trial outcomes: the real trial has no repeated hypothetical re-runs to compare to. The demo therefore labels every rate as simulated.
+
 Access date: 2026-11-23. The checks below were run on the authored fixtures. They are not a validation against a clinical dataset.
 
 ## Host

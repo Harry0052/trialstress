@@ -13,7 +13,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  SITE_URL: https://harry0052.github.io/__REPO__/
+  SITE_URL: https://harry0052.github.io/trialstress/
 
 jobs:
   deploy:
@@ -27,26 +27,45 @@ jobs:
         with:
           persist-credentials: false
 
-      # EDIT: toolchain setup (pinned SHAs from kit/ACTIONS.md), install, then:
-      #  1. run the tests with coverage and export the line-coverage percentage as $COVERAGE_PCT
-      #  2. fetch/verify the real data the demo needs (checksums must match the manifest)
-      #  3. build the site into __SITE_DIR__ (it must contain index.html and version.json)
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+
+      - name: Install, fetch the verified real data, and run the tests with coverage
+        run: |
+          python -m pip install -e ".[dev]"
+          python scripts/fetch_data.py
+          pytest --cov=trialstress --cov-report=json:coverage.json
+          echo "COVERAGE_PCT=$(python -c "import json; print(round(json.load(open('coverage.json'))['totals']['percent_covered'], 1))")" >> "$GITHUB_ENV"
+
+      - name: Stage the browser runtime and build the site
+        run: |
+          python scripts/stage_demo_assets.py
+          cd demo
+          npm ci
+          npm run build
 
       - name: Add the coverage badge endpoint
         run: |
-          mkdir -p __SITE_DIR__/badges
-          node scripts/coverage-badge.mjs "$COVERAGE_PCT" > __SITE_DIR__/badges/coverage.json
+          mkdir -p demo/dist/badges
+          node scripts/coverage-badge.mjs "$COVERAGE_PCT" > demo/dist/badges/coverage.json
 
       - name: Check the site before publishing
         run: |
-          test -f __SITE_DIR__/index.html
-          test "$(jq -r .commit __SITE_DIR__/version.json)" = "$GITHUB_SHA"
+          test -f demo/dist/index.html
+          test "$(jq -r .commit demo/dist/version.json)" = "$GITHUB_SHA"
 
       - name: Publish to the gh-pages branch
         uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453 # v4.1.0
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: __SITE_DIR__
+          publish_dir: demo/dist
           force_orphan: true
           user_name: github-actions[bot]
           user_email: 41898282+github-actions[bot]@users.noreply.github.com

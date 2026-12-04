@@ -16,15 +16,8 @@ repos:
     rev: v8.30.1
     hooks:
       - id: gitleaks
-  # LANGUAGE HOOKS — keep the ones that apply, delete the rest:
-  # Python:  - repo: https://github.com/astral-sh/ruff-pre-commit   rev: v0.17.6   hooks: [{id: ruff-check}, {id: ruff-format}]
-  # C/C++:   - repo: https://github.com/pre-commit/mirrors-clang-format   rev: v23.1.5   hooks: [{id: clang-format}]
-  # Anything else (eslint/prettier, gofmt, cargo fmt, dotnet format, gradle spotless, lintr): a `repo: local`
-  #   hook with `language: system` that runs the project's own lint command, e.g.
-  # - repo: local
-  #   hooks:
-  #     - id: lint
-  #       name: project lint
-  #       entry: npm run lint
-  #       language: system
-  #       pass_filenames: false
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.11.12
+    hooks:
+      - id: ruff-check
+      - id: ruff-format

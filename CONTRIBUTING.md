@@ -18,8 +18,8 @@ Runtime dependencies are pinned in `requirements.txt`. Development tools are pin
 
 ```bash
 python -m compileall -q src tests
-ruff check src tests
-ruff format --check src tests
+ruff check src tests scripts
+ruff format --check src tests scripts
 pytest
 ```
 
