@@ -1,0 +1,30 @@
+# Install once: `pre-commit install`. Run on everything: `pre-commit run --all-files`.
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: trailing-whitespace
+        exclude: \.md$
+      - id: end-of-file-fixer
+      - id: mixed-line-ending
+        args: [--fix=lf]
+      - id: check-yaml
+      - id: check-merge-conflict
+      - id: check-added-large-files
+        args: [--maxkb=2048]
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.1
+    hooks:
+      - id: gitleaks
+  # LANGUAGE HOOKS — keep the ones that apply, delete the rest:
+  # Python:  - repo: https://github.com/astral-sh/ruff-pre-commit   rev: v0.17.6   hooks: [{id: ruff-check}, {id: ruff-format}]
+  # C/C++:   - repo: https://github.com/pre-commit/mirrors-clang-format   rev: v23.1.5   hooks: [{id: clang-format}]
+  # Anything else (eslint/prettier, gofmt, cargo fmt, dotnet format, gradle spotless, lintr): a `repo: local`
+  #   hook with `language: system` that runs the project's own lint command, e.g.
+  # - repo: local
+  #   hooks:
+  #     - id: lint
+  #       name: project lint
+  #       entry: npm run lint
+  #       language: system
+  #       pass_filenames: false

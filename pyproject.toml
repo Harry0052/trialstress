@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "trialstress"
-version = "0.1.0"
+version = "0.2.0"
 description = "Stress hypothetical two-arm continuous trial designs under accrual, dropout, and effect-size assumptions."
 readme = "README.md"
 requires-python = ">=3.12"

@@ -17,6 +17,7 @@ from datetime import date
 import numpy as np
 from scipy import stats
 
+from trialstress.backtest import walk_forward
 from trialstress.summarize import clopper_pearson
 
 SCREEN_FAILURE = "Screen Failure"
@@ -128,6 +129,7 @@ def derive_reference(adsl_csv: str, vs_csv: str, checksums: dict[str, str]) -> d
             "best_constant_rate_per_week": best,
             "max_cumulative_gap_at_best_rate": accrual_distance(weekly, best),
         },
+        "accrual_backtest": walk_forward(weekly),
         "endpoint": {**ENDPOINT, "arms": endpoint_arms, "pooled_sd": pooled},
         "held_out_dropout": held_out_dropout(site_rows),
     }

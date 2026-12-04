@@ -121,6 +121,18 @@
     ],
     "weeks_spanned": 113
   },
+  "accrual_backtest": {
+    "bias": 0.9795918367346939,
+    "expected_shortfall95": 0.08893233578016187,
+    "horizon_weeks": 8,
+    "max_shortfall_vs_constant_plan": 10.716814159292035,
+    "mean_absolute_error": 6.530612244897959,
+    "mean_absolute_percentage_error": 0.05532912117446827,
+    "origins": 98,
+    "plan_rate_per_week": 2.247787610619469,
+    "var95_optimistic_error": 0.075,
+    "window_weeks": 8
+  },
   "arms": {
     "Placebo": {
       "completed": 58,

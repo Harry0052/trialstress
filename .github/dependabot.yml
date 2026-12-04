@@ -1,0 +1,16 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: ci
+  # Add one block per package ecosystem the repo really uses (npm, pip, gradle, nuget, gomod, cargo),
+  # with the directory that holds its manifest, e.g.:
+  # - package-ecosystem: npm
+  #   directory: /demo
+  #   schedule:
+  #     interval: weekly
+  #   commit-message:
+  #     prefix: build
