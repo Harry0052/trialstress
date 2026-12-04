@@ -125,10 +125,6 @@ Python 3.12, NumPy, SciPy, pytest, ruff; demo in TypeScript with Vite and Pyodid
 - A non-constant accrual calendar fitted from real accrual curves.
 - Property-based tests (Hypothesis).
 
-## Contributing
-
-See `CONTRIBUTING.md`; contributions must keep to the hypothetical, non-clinical scope.
-
 ## License and third-party software
 
 This project is MIT. See `LICENSE`.
@@ -137,4 +133,4 @@ NumPy and SciPy are BSD-3-Clause dependencies. Their licenses ship with the inst
 
 ## Contributing and security
 
-See `CONTRIBUTING.md` and `SECURITY.md`. Version history is in `CHANGELOG.md`.
+See `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md` and `SECURITY.md`; contributions must keep to the hypothetical, non-clinical scope. Version history is in `CHANGELOG.md`.
